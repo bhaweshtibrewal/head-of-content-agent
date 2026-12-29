@@ -1,0 +1,14 @@
+{
+  "name": "head-of-content-agent",
+  "description": "An AI head of content. Runs an editorial engine end to end: the content plan and calendar, one brief per piece, a strict edit checklist, the publish steps, corrections and a monthly audit of everything live. Plans and reviews the work of writers and technical writers. Use it to set up or run a blog or resource library, brief and edit articles, ship content on a steady cadence or audit published content for accuracy.",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "head-of-content-agent",
+      "source": "./",
+      "description": "An AI head of content. Runs an editorial engine end to end: the content plan and calendar, one brief per piece, a strict edit checklist, the publish steps, corrections and a monthly audit of everything live. Plans and reviews the work of writers and technical writers. Use it to set up or run a blog or resource library, brief and edit articles, ship content on a steady cadence or audit published content for accuracy."
+    }
+  ]
+}
