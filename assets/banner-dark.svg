@@ -134,27 +134,27 @@
 <line x1="1211.6" y1="290.0" x2="1009.6" y2="280.3" stroke="#E8B25B" stroke-opacity="0.35" stroke-width="1.2"/>
 <line x1="1046.8" y1="211.1" x2="1009.6" y2="280.3" stroke="#E8B25B" stroke-opacity="0.35" stroke-width="1.2"/>
 <line x1="1046.8" y1="211.1" x2="978.3" y2="307.6" stroke="#E8B25B" stroke-opacity="0.35" stroke-width="1.2"/>
-<circle cx="972.8" cy="343.4" r="20" fill="url(#halo)"/>
+<circle cx="972.8" cy="343.4" r="20" fill="#E8B25B" fill-opacity=".14"/>
 <circle cx="972.8" cy="343.4" r="4.2" fill="#E8B25B"/>
-<circle cx="972.8" cy="343.4" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".45"/>
-<circle cx="881.5" cy="335.9" r="20" fill="url(#halo)"/>
+<circle cx="972.8" cy="343.4" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".5"/>
+<circle cx="881.5" cy="335.9" r="20" fill="#E8B25B" fill-opacity=".14"/>
 <circle cx="881.5" cy="335.9" r="4.2" fill="#E8B25B"/>
-<circle cx="881.5" cy="335.9" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".45"/>
-<circle cx="736.9" cy="129.7" r="20" fill="url(#halo)"/>
+<circle cx="881.5" cy="335.9" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".5"/>
+<circle cx="736.9" cy="129.7" r="20" fill="#E8B25B" fill-opacity=".14"/>
 <circle cx="736.9" cy="129.7" r="4.2" fill="#E8B25B"/>
-<circle cx="736.9" cy="129.7" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".45"/>
-<circle cx="978.3" cy="307.6" r="20" fill="url(#halo)"/>
+<circle cx="736.9" cy="129.7" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".5"/>
+<circle cx="978.3" cy="307.6" r="20" fill="#E8B25B" fill-opacity=".14"/>
 <circle cx="978.3" cy="307.6" r="4.2" fill="#E8B25B"/>
-<circle cx="978.3" cy="307.6" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".45"/>
-<circle cx="1009.6" cy="280.3" r="20" fill="url(#halo)"/>
+<circle cx="978.3" cy="307.6" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".5"/>
+<circle cx="1009.6" cy="280.3" r="20" fill="#E8B25B" fill-opacity=".14"/>
 <circle cx="1009.6" cy="280.3" r="4.2" fill="#E8B25B"/>
-<circle cx="1009.6" cy="280.3" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".45"/>
-<circle cx="1211.6" cy="290.0" r="20" fill="url(#halo)"/>
+<circle cx="1009.6" cy="280.3" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".5"/>
+<circle cx="1211.6" cy="290.0" r="20" fill="#E8B25B" fill-opacity=".14"/>
 <circle cx="1211.6" cy="290.0" r="4.2" fill="#E8B25B"/>
-<circle cx="1211.6" cy="290.0" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".45"/>
-<circle cx="1046.8" cy="211.1" r="20" fill="url(#halo)"/>
+<circle cx="1211.6" cy="290.0" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".5"/>
+<circle cx="1046.8" cy="211.1" r="20" fill="#E8B25B" fill-opacity=".14"/>
 <circle cx="1046.8" cy="211.1" r="4.2" fill="#E8B25B"/>
-<circle cx="1046.8" cy="211.1" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".45"/>
+<circle cx="1046.8" cy="211.1" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".5"/>
 <circle cx="1051.2" cy="376.0" r="1.1" fill="#7C776E" fill-opacity=".5"/>
 <circle cx="1126.8" cy="322.3" r="0.7" fill="#7C776E" fill-opacity=".5"/>
 <circle cx="897.0" cy="217.1" r="0.8" fill="#7C776E" fill-opacity=".5"/>
@@ -218,9 +218,9 @@
 <rect width="1280" height="400" fill="url(#fade)"/>
 </g>
 <rect x=".5" y=".5" width="1279" height="399" rx="18" fill="none" stroke="#2A2A31"/>
-<rect x="56" y="52" width="305" height="30" rx="15" fill="#15151A" stroke="#2A2A31"/>
+<rect x="56" y="52" width="431" height="30" rx="15" fill="#15151A" stroke="#2A2A31"/>
 <circle cx="73" cy="67" r="4.5" fill="#E8B25B"/>
-<text x="87" y="72" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#B9B4AA">XTARVRSE SKILLS  ·  MARKETING</text>
+<text x="87" y="72" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#B9B4AA">BHAWESH TIBREWAL  ·  AI AGENT  ·  MARKETING</text>
 <text x="53" y="189" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="60" font-weight="700" letter-spacing="-1.8" fill="#F6F3EC">Head of Content Agent</text>
 <text x="56" y="236" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" fill="#B9B4AA">Run an editorial engine from calendar to monthly audit</text>
 <rect x="56.5" y="303.5" width="565" height="41" rx="20" fill="#15151A" stroke="#2A2A31"/>
