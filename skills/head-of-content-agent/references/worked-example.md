@@ -35,7 +35,7 @@ Two rows the founder asked for moved to next month because they did not fit the 
 ## 4. One brief, edit and publish
 
 - Brief for "How much do missed appointments cost a clinic?": reader is the clinic owner; the gap in the top results is
-  that none shows the sum; claim allowed: "reminders go out 24 hours before".
+  that none shows the sum; claim allowed: "email reminders go out 24 hours before".
 - Line edit and claim check came back with two fixes: a number with no source was cut and a long sentence was split.
 - The final edit passed. The page went live on 19 March and was logged.
 
