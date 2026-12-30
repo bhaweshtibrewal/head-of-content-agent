@@ -2,6 +2,14 @@
 
 All notable changes to Head of Content are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New `scripts/content_audit.py`: reads a Search Console export, compares each page with your own pages at a similar position and lists what to fix, retitle, push, merge or retire, sorted by the extra clicks it could bring. It says which pages it could not judge.
+- The rule "1,000 impressions and under 1% clicks" is gone: click rates differ by position, so your own pages are the measure now.
+- The default is one person with a few hours a month. A team of writers is optional.
+- The worked example starts with one founder and four hours. The small team follows.
+- `examples/` holds an invented export and list of posts. Tests run in CI.
+
 ## v0.4.0
 
 - The worked example is corrected: what it says now follows from its own numbers and sources.

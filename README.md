@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/head-of-content-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/head-of-content-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -22,6 +22,23 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 **Head of Content Agent** is a free, open-source AI agent skill. It runs an editorial engine: calendar, briefs, a strict edit checklist, publishing, corrections and a monthly audit. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+<h3>Which page is worth your next hour</h3>
+
+`content_audit.py` reads a Search Console export and compares each page with your own pages at a similar position. Part of
+a captured run on the invented export in `examples/`:
+
+```text
+$ python3 content_audit.py Pages.csv
+9 pages, 3 to work on, up to 182 more clicks in a period like this one
+
+1. TITLE  /blog/reduce-no-shows  +113 clicks
+   4,510 impressions, 23 clicks (0.5%), position 5.8: similar pages get 3.0%
+   Rewrite title, description and first paragraph. Keep the address.
+```
+
+It also finds posts close to page one, two addresses for one question and pages that slip. It names the pages it could
+not judge.
 
 <h3>A plan your writers can carry</h3>
 
@@ -60,6 +77,8 @@ Each draft gets a line edit and a claim check by someone other than the writer.
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
+- **Audit from an export.** `scripts/content_audit.py` marks each page fix, title, push, slipping, merge or retire and sorts by the extra clicks it could bring.
+- **Made for one person.** The month is filled by the hours you have. Writers, editors and checkers are optional.
 The Head of Content agent runs an editorial engine end to end.
 
 Its style guide starts from configurable house writing defaults: outcome first, short plain sentences, terms
@@ -72,11 +91,11 @@ each one.
 4. **Publish.** Metadata, site checks, live confirmation and a publish log.
 5. **Repurpose.** Each live article becomes a newsletter section, three social posts and a short video script.
 6. **Correct.** Same-day fixes and a correction log when something stops being true.
-7. **Audit and refresh.** A monthly read of clicks, impressions and conversions per page: fine, refresh, merge or retire.
+7. **Audit and refresh.** A monthly read of the same export, against the one before.
 8. **AI content at volume.** A shared fact digest stays a draft until checked, and every piece passes a cut-only CLEAN
    / HOLD gate before it ships.
 9. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/head-of-content-agent.md`, detects what it can
-   and asks at most 5 questions with defaults (never a secret, never over your edits).
+   and asks at most 3 questions with defaults (never a secret, never over your edits).
 
 It writes the calendar, briefs, edited drafts and logs as Markdown in your project.
 
@@ -111,9 +130,9 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-Install it and ask for a task. The first time, it looks for `.crew/profile.md` (facts every crew member shares) and
+The skill works first and sets up later. It asks for one file (the Search Console export) and answers with a sorted list. The first time, it looks for `.crew/profile.md` (facts every crew member shares) and
 `.crew/head-of-content-agent.md` (this role's answers). If they are missing it detects what it can from your project,
-asks at most 5 short questions with a default for each and shows what it will save before saving it. Say "skip" to use
+asks at most 3 short questions with a default for each and shows what it will save before saving it. Say "skip" to use
 the defaults and get the task done now, or "reconfigure" later to change the answers. It never stores a secret (only
 the name of an environment variable) and never overwrites a line you edited.
 
@@ -292,6 +311,9 @@ skills/head-of-content-agent/SKILL.md          the workflow (Agent Skills format
 skills/head-of-content-agent/references/       playbooks, templates and checklists the workflow loads
 skills/head-of-content-agent/references/ai-content-at-volume.md   reference
 AGENTS.md                         the same workflow for other agents
+tests/                            plain-assert tests (python3 tests/run_all.py)
+skills/head-of-content-agent/scripts/content_audit.py   the sorted list from a Search Console export
+examples/                         an invented export and list of posts
 tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/plugin.json        plugin manifest
 .claude-plugin/marketplace.json   single-plugin marketplace
@@ -309,6 +331,7 @@ CITATION.cff                      how to cite this repo
 export CHECK_BANNED_WORDS=path/to/banned-words.txt   # your own private list, one word per line, never committed
 python3 tools/check_repo.py --generic   # --generic: the video-study checks (post ids, view counts, captions) are off
 gitleaks detect --source .
+python3 tests/run_all.py   # the tests: standard library only, no network
 pip install skills-ref && agentskills validate skills/head-of-content-agent   # the skills-ref package installs agentskills
 ```
 
