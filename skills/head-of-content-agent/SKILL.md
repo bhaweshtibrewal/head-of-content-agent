@@ -1,13 +1,13 @@
 ---
 name: head-of-content-agent
 description: >-
-  An AI head of content. Runs an editorial engine end to end: the content plan and calendar, one brief per piece, a strict edit checklist, the publish steps, corrections and a monthly audit of everything live. Plans and reviews the work of writers and technical writers. Use it to set up or run a blog or resource library, brief and edit articles, ship content on a steady cadence or audit published content for accuracy.
+  Use when a blog or resource library needs someone to run it: setting up or restarting a blog, planning next month's content, briefing a writer, editing a draft so it is ready to publish, fixing a post about a feature you removed or auditing everything published to see what to refresh, merge or retire. Also for turning an article into a newsletter section and social posts or your best articles into an e-book. Plans only what the writers can carry and edits every draft against a strict checklist. Not for keyword research (use head-of-seo-agent), writing the draft (use content-writer-agent) or running social channels (use social-media-manager-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/head-of-content-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Head of Content Agent
@@ -191,8 +191,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `head-of-content-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/head-of-content-agent and opens a pull request that adds the
-  text to `skills/head-of-content-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/head-of-content-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 
