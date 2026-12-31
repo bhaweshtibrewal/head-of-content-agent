@@ -2,6 +2,13 @@
 
 All notable changes to Head of Content are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+Fixes to `content_audit.py`.
+
+- Fixed: a small .zip that unpacks to a huge CSV filled the memory. A CSV over 50 MB is now refused before it is read. A real export has at most 1,000 rows.
+- Fixed: a damaged or locked .zip stopped with an error trace. It now says so and ends with exit code 2.
+
 ## v0.5.0
 
 - New `scripts/content_audit.py`: reads a Search Console export, compares each page with your own pages at a similar position and lists what to fix, retitle, push, merge or retire, sorted by the extra clicks it could bring. It says which pages it could not judge.

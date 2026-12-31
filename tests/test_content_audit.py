@@ -104,3 +104,30 @@ def test_example_and_out_file():
 
 def test_luck_matches_the_poisson_table():
     assert round(ca.luck(1, 5), 3) == 0.040 and round(ca.luck(0, 3), 3) == 0.050
+
+
+def _zip(files):
+    box = io.BytesIO()
+    with zipfile.ZipFile(box, "w", zipfile.ZIP_DEFLATED) as z:
+        for name, body in files.items():
+            z.writestr(name, body)
+    return box.getvalue()
+
+
+def test_a_zip_that_unpacks_to_a_huge_file_is_refused_before_it_is_read():
+    import tracemalloc
+    raw = _zip({"Pages.csv": b"0" * 60_000_000})
+    tracemalloc.start()
+    code, said = run("", raw=raw)
+    peak = tracemalloc.get_traced_memory()[1]
+    tracemalloc.stop()
+    assert code == 2 and "unpacks to 60,000,000 bytes" in said and peak < 10_000_000, (said, peak)
+    assert run("", raw=_zip({"Chart.csv": "Date,Clicks\n", "Pages.csv": HEAD + FIVE}))[0] in (0, 1)
+
+
+def test_a_damaged_zip_is_said():
+    raw = bytearray(_zip({"Pages.csv": HEAD + FIVE}))
+    raw[50:60] = b"\0" * 10
+    for body in (bytes(raw), bytes(raw[:80])):
+        code, said = run("", raw=body)
+        assert code == 2 and "damaged" in said, said

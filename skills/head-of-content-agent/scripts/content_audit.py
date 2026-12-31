@@ -22,11 +22,13 @@ import re
 import statistics
 import sys
 import zipfile
+import zlib
 from urllib.parse import urlsplit
 
 ROW_LIMIT = 1000  # a Search Console export stops here: https://support.google.com/webmasters/answer/12919797
 NEAR = 2.5        # pages this many positions away count as similar
 PEERS = 4         # fewer similar pages than this: no comparison
+BIG = 50_000_000  # bytes. A CSV in a .zip that unpacks to more is refused: a real export has 1,000 rows
 MIN_IMP = 100     # fewer impressions than this: no mark from search numbers
 OLD = 180         # days without one impression before a post is a retire candidate
 ORDER = ["fix", "title", "slipping", "push", "merge", "retire"]
@@ -57,11 +59,19 @@ def read(path):
     except OSError as e:
         raise Bad(f"cannot open {path}: {e.strerror}")
     if raw[:4] == b"PK\x03\x04":
-        with zipfile.ZipFile(io.BytesIO(raw)) as z:
-            for name in z.namelist():
-                text = decode(z.read(name), name) if name.lower().endswith(".csv") else ""
-                if re.search(r"^\"?https?://", text, re.M):
-                    return table(text, name)
+        try:
+            with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                for info in z.infolist():
+                    name = info.filename
+                    if not name.lower().endswith(".csv"):
+                        continue
+                    if info.file_size > BIG:
+                        raise Bad(f"{name!r} in {path} unpacks to {info.file_size:,} bytes. That is no Search Console export")
+                    text = decode(z.read(info), name)
+                    if re.search(r"^\"?https?://", text, re.M):
+                        return table(text, name)
+        except (zipfile.BadZipFile, zlib.error, RuntimeError, EOFError) as e:
+            raise Bad(f"{path} is a damaged or locked .zip ({e})")
         raise Bad(f"{path} holds no CSV with page addresses. Export the Performance report and pick CSV")
     return table(decode(raw, path), path)
 
