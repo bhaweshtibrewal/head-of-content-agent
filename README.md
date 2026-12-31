@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Head of Content Agent: Run an editorial engine from calendar to monthly audit. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Head of Content Agent: See which page of your blog is worth your next hour. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Head of Content Agent: AI content strategy agent
 
-<h3>Keep your blog on a steady plan and fix posts when they stop being true.</h3>
+<h3>See which page of your blog is worth your next hour.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: a live post describes a feature that is on hold, then it is corrected and logged the same day." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of content_audit.py on an invented Search Console export: a title to rewrite, a page to push and two pages to merge." width="100%"></picture></p>
 
 </div>
 
@@ -23,35 +23,27 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-<h3>A plan your writers can carry</h3>
+<h3>A post that stopped being true comes first</h3>
 
-<img align="right" src="assets/row-1.svg" alt="A plan your writers can carry: quoted from the worked example" width="470">
+<img align="right" src="assets/row-1.svg" alt="A post that stopped being true comes first: quoted from the worked example" width="470">
 
-It counts the free slots first and says which ideas move out, so the calendar is one you can keep.
+Give it your list of posts and it puts wrong facts before clicks.
+
+<br clear="all">
+
+<h3>A better title, not a new post</h3>
+
+<img align="right" src="assets/row-2.svg" alt="A better title, not a new post: quoted from the worked example" width="470">
+
+Sometimes the best work this month is on a page you already have.
 
 <br clear="all">
 
 <h3>Every piece answers one question</h3>
 
-<img align="right" src="assets/row-2.svg" alt="Every piece answers one question: quoted from the worked example" width="470">
+<img align="right" src="assets/row-3.svg" alt="Every piece answers one question: quoted from the worked example" width="470">
 
 A brief names the reader, what the top results lack and the only claims the writer may use.
-
-<br clear="all">
-
-<h3>One article, several uses</h3>
-
-<img align="right" src="assets/row-3.svg" alt="One article, several uses: quoted from the worked example" width="470">
-
-Each live article gets a newsletter section, three social posts and a short video script.
-
-<br clear="all">
-
-<h3>Unsourced numbers do not go out</h3>
-
-<img align="right" src="assets/row-4.svg" alt="Unsourced numbers do not go out: quoted from the worked example" width="470">
-
-Each draft gets a line edit and a claim check by someone other than the writer.
 
 <br clear="all">
 
@@ -98,6 +90,20 @@ each one.
    and asks at most 3 questions with defaults (never a secret, never over your edits).
 
 It writes the calendar, briefs, edited drafts and logs as Markdown in your project.
+
+</details>
+
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
+
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/head-of-content-agent
+cd head-of-content-agent/examples
+python3 ../skills/head-of-content-agent/scripts/content_audit.py Pages.csv | head -12
+```
 
 </details>
 
