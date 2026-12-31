@@ -1,7 +1,7 @@
 {
   "name": "head-of-content-agent",
   "description": "Use when a blog or resource library needs someone to run it: setting up or restarting a blog, planning next month's content, briefing a writer, editing a draft so it is ready to publish, fixing a post about a feature you removed or auditing everything published to see what to refresh, merge or retire. Also for turning an article into a newsletter section and social posts or your best articles into an e-book. Plans only what the writers can carry and edits every draft against a strict checklist. Not for keyword research (use head-of-seo-agent), writing the draft (use content-writer-agent) or running social channels (use social-media-manager-agent).",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "author": {
     "name": "Bhawesh Tibrewal"
   },

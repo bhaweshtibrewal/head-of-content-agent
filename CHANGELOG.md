@@ -2,6 +2,12 @@
 
 All notable changes to Head of Content are listed here. Versions follow semantic versioning.
 
+## v0.5.2
+
+- The page has a new title: "Head of Content: decide what to write next and what to retire". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.1
 
 Fixes to `content_audit.py`.
