@@ -19,26 +19,9 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Head of Content Agent** is a free, open-source AI agent skill. It runs an editorial engine: calendar, briefs, a strict edit checklist, publishing, corrections and a monthly audit. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Head of Content Agent** is a free, open-source AI agent skill. It reads a Search Console export and says which page to fix, retitle, push, merge or retire first. It also runs an editorial engine: calendar, briefs, a strict edit checklist, publishing, corrections and a monthly audit. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
-
-<h3>Which page is worth your next hour</h3>
-
-`content_audit.py` reads a Search Console export and compares each page with your own pages at a similar position. Part of
-a captured run on the invented export in `examples/`:
-
-```text
-$ python3 content_audit.py Pages.csv
-9 pages, 3 to work on, up to 182 more clicks in a period like this one
-
-1. TITLE  /blog/reduce-no-shows  +113 clicks
-   4,510 impressions, 23 clicks (0.5%), position 5.8: similar pages get 3.0%
-   Rewrite title, description and first paragraph. Keep the address.
-```
-
-It also finds posts close to page one, two addresses for one question and pages that slip. It names the pages it could
-not judge.
 
 <h3>A plan your writers can carry</h3>
 
@@ -76,6 +59,23 @@ Each draft gets a line edit and a claim check by someone other than the writer.
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
+
+### Which page is worth your next hour
+
+`content_audit.py` reads a Search Console export and compares each page with your own pages at a similar position. Part of
+a captured run on the invented export in `examples/`:
+
+```text
+$ python3 content_audit.py Pages.csv
+9 pages, 3 to work on, up to 182 more clicks in a period like this one
+
+1. TITLE  /blog/reduce-no-shows  +113 clicks
+   4,510 impressions, 23 clicks (0.5%), position 5.8: similar pages get 3.0%
+   Rewrite title, description and first paragraph. Keep the address.
+```
+
+It also finds posts close to page one, two addresses for one question and pages that slip. It names the pages it could
+not judge.
 
 - **Audit from an export.** `scripts/content_audit.py` marks each page fix, title, push, slipping, merge or retire and sorts by the extra clicks it could bring.
 - **Made for one person.** The month is filled by the hours you have. Writers, editors and checkers are optional.
@@ -230,7 +230,7 @@ mkdir -p ~/.agents/skills && cp -R head-of-content-agent/skills/head-of-content-
 
 ### What is Head of Content Agent?
 
-Head of Content Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It runs an editorial engine: calendar, briefs, a strict edit checklist, publishing, corrections and a monthly audit.
+Head of Content Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It reads a Search Console export and says which page to fix, retitle, push, merge or retire first. It also runs an editorial engine: calendar, briefs, a strict edit checklist, publishing, corrections and a monthly audit.
 
 ### Is Head of Content Agent a Claude skill?
 
