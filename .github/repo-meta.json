@@ -1,5 +1,5 @@
 {
-  "description": "Head of Content Agent: AI content strategy agent, a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It runs an editorial engine end to end: the content plan and calendar, one brief per piece, a strict edit checklist, the publish steps, corrections and a monthly audit of everything live. Apache-2.0.",
+  "description": "Head of Content Agent: AI content strategy agent, a free, open-source AI agent skill for any AI assistant or agent. It runs an editorial engine end to end: the content plan and calendar, one brief per piece, a strict edit checklist, the publish steps, corrections and a monthly audit of everything live. Apache-2.0.",
   "homepage": "https://bhaweshtibrewal.com/ai-agents/head-of-content-agent/",
   "topics": [
     "content-strategy",
@@ -12,16 +12,13 @@
     "content-operations",
     "blogging",
     "agent-skills",
-    "claude-skills",
-    "claude-code-skill",
     "open-source",
-    "codex-skills",
-    "chatgpt-skills",
-    "gemini-skills",
-    "cursor-skills",
-    "copilot-skills",
     "ai-agent-skills",
-    "xtarvrse"
+    "xtarvrse",
+    "ai-assistant",
+    "agent-skill",
+    "skill-md",
+    "ai-coding-agent"
   ],
   "social_preview": "assets/social-preview.png"
 }
