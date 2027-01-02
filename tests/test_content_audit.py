@@ -131,3 +131,73 @@ def test_a_damaged_zip_is_said():
     for body in (bytes(raw), bytes(raw[:80])):
         code, said = run("", raw=body)
         assert code == 2 and "damaged" in said, said
+
+
+BLOG = FIVE.replace("example/", "example/blog/")
+
+
+def test_only_never_retires_a_post_outside_it():
+    text = HEAD + BLOG + "https://a.example/guide/x,900,9000,10%,2\n"
+    log = "url,published\n/guide/x,2025-01-01\n/blog/gone,2025-01-01\n"
+    for only in ("/blog/", "a.example/blog/"):
+        rc, said = run(text, log, None, "--only", only)
+        assert "/guide/x" not in said and "RETIRE  /blog/gone" in said and "1 posts in your log are outside" in said, said
+    text = HEAD + "https://b.a.example/x,1,10,10%,2\nhttps://a.example/y,1,10,10%,2\n"
+    assert "RETIRE" not in run(text, "url,published\n/y,2025-01-01\n", None, "--only", "b.a.example")[1]
+    assert "FIX  /blog/one" in run(HEAD + BLOG, "url,facts_ok\n/blog/one,no\n", None, "--only", "a.example/blog/")[1]
+
+
+def test_a_query_that_is_an_address_does_not_hide_the_pages():
+    queries = "Top queries,Clicks,Impressions,CTR,Position\nhttps://a.example/login,1,2,50%,1\n"
+    for name, head in (("Pages.csv", HEAD), ("Seiten.csv", HEAD.replace("Top pages", "Seiten"))):
+        for more in ("acme,5,9,50%,1\n", ""):
+            rc, said = run("", raw=_zip({"Queries.csv": queries + more, "__MACOSX/._Queries.csv": b"\0\5\x16\7\x81", name: head + FIVE}))
+            assert said.startswith("5 pages"), (name, more, said)
+
+
+def test_a_log_address_without_a_slash_or_with_accents_is_the_same_page():
+    log = "url,published,facts_ok\nblog/one,2025-01-01,no\nblog/two,2025-01-01,yes\n/blog/café,2025-01-01,yes\n"
+    rc, said = run(HEAD + BLOG + "https://a.example/blog/caf%C3%A9,30,1000,3%,5\n", log)
+    assert "6 pages, 1 to work on" in said and "FIX  /blog/one\n   1,000 impressions" in said, said
+
+
+def test_a_page_that_lost_every_click_is_slipping():
+    old = HEAD + "https://a.example/gone,400,9000,4%,3\nhttps://a.example/small,3,90,4%,3\n"
+    for log in (None, "url,published\n/gone,2025-01-01\n"):
+        rc, said = run(HEAD + FIVE, log, old)
+        assert rc == 1 and "1 to work on" in said and "SLIPPING  /gone  +400 clicks" in said, said
+    assert said.count("/gone") == 1 and "FIX  /gone" in run(HEAD + FIVE, "url,facts_ok\n/gone,no\n", old)[1]
+
+
+def test_pages_named_by_a_number_stay_apart():
+    text = HEAD + "".join(f"https://a.example/?p={n},30,1000,3%,5\n" for n in range(1, 7)) + "https://a.example/?p=9&utm_source=n,1,3000,1%,5\n"
+    rc, said = run(text, "url,facts_ok\n?p=3,no\n")
+    assert said.startswith("7 pages, 2 to work on") and "TITLE  /?p=9" in said and "FIX  /?p=3" in said, said
+    assert ca.key("a.example/x?utm_id=5") == ("a.example", "/x")
+
+
+def test_an_answer_that_is_neither_yes_nor_no_is_said():
+    rc, said = run(HEAD + FIVE, 'url,facts_ok\n/one,"no, price changed"\n/two,yes\n/three,\n')
+    assert "neither yes nor no" in said and "/one" in said and "/two" not in said
+
+
+def test_a_log_row_without_an_address_stops():
+    for log in ("published,url\n2026-01-01\n", "url,facts_ok\n,no\n", "url\nhttps://[a/n\n"):
+        rc, said = run(HEAD + FIVE, log)
+        assert rc == 2 and "address" in said, said
+
+
+def test_numbers_with_points_for_thousands_and_no_number():
+    rows = FIVE.replace(",30,1000,3%,5", ";30;1.000;3%;5,0") + "https://a.example/low;5;2.000;0,25%;5,25\n"
+    rc, said = run("Seiten;Klicks;Impressionen;CTR;Position\n" + rows)
+    assert "TITLE  /low  +55 clicks" in said and "2,000 impressions" in said and "position 5.2" in said, said
+    assert ca.num("1.234", "x") == 1.234 and ca.num("1e+05", "x", True) == 100000
+    for bad in ("nan", "inf", "1.234,5", "-3"):
+        assert run(HEAD + FIVE + f'https://a.example/x,"{bad}",9000,1%,3\n')[0] == 2, bad
+
+
+def test_broken_csv_and_a_missing_folder_are_said():
+    rc, said = run(HEAD + '"https://a.example/q,1,1000,3%,5\n' + FIVE * 1000)
+    assert rc == 2 and "is not a clean CSV" in said, said
+    rc, said = run(HEAD + FIVE, None, None, "--out", str(ROOT / "no-such-folder/a.csv"))
+    assert rc == 2 and "cannot write" in said, said

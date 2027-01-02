@@ -2,6 +2,19 @@
 
 All notable changes to Head of Content are listed here. Versions follow semantic versioning.
 
+## v0.5.4
+
+Fixes to `content_audit.py`. Run it again if you used `--only` together with `--log`.
+
+- Fixed: with `--only /blog/` every post in your log outside the blog was marked retire, also when it had visits. Those posts are left out now and the run says how many.
+- Fixed: a post in the log without a slash in front (`blog/one`) and a post with an accent in its address were not matched with the export. They were marked retire.
+- Fixed: a page that had clicks in the older export and is gone from the new one was not mentioned with `--before`. It is listed as slipping now.
+- Fixed: on a site with addresses such as `?p=12` all posts were added up as one page.
+- Fixed: a search query that is itself a web address made the run stop at "has no column for page".
+- Fixed: `1.000` in a German sheet was read as 1 impression.
+- Fixed: an answer under `facts_ok` that is neither yes nor no ("no, price changed") was passed over in silence. The run names those posts now.
+- Fixed: a crash on a log row without an address, on `nan` as a number, on a broken CSV and on an `--out` folder that does not exist. Each one is a plain message with exit code 2 now.
+
 ## v0.5.3
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.
